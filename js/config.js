@@ -1,5 +1,6 @@
-/* Giáo viên điền token bot và chat id (xem HUONG-DAN-TELEGRAM.md). Để trống = tắt gửi. */
+/* Cấu hình kết nối Telegram. Khuyên dùng REPORT_ENDPOINT (Cloudflare Worker) để giấu kín Token. */
 window.HOA11_CONFIG = {
+  REPORT_ENDPOINT: '',
   TELEGRAM_BOT_TOKEN: '',
   TELEGRAM_CHAT_ID: '',
   TEACHER_NAME: 'Thầy/Cô',

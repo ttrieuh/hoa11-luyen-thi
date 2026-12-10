@@ -1,4 +1,4 @@
-/* Gửi báo cáo kết quả làm bài về Telegram của giáo viên kèm hàng đợi tự thử lại. */
+/* Gửi báo cáo kết quả làm bài về Telegram qua cầu nối Worker (giấu kín token) hoặc trực tiếp, kèm hàng đợi tự thử lại. */
 (function () {
   const QUEUE_KEY = 'hoa11-tg-queue-v1';
   const MAX_QUEUE = 30;
@@ -7,9 +7,17 @@
     return window.HOA11_CONFIG || {};
   }
 
-  function isConfigured() {
+  function hasEndpoint() {
+    return Boolean(String(cfg().REPORT_ENDPOINT || '').trim());
+  }
+
+  function hasDirect() {
     const c = cfg();
     return Boolean(String(c.TELEGRAM_BOT_TOKEN || '').trim() && String(c.TELEGRAM_CHAT_ID || '').trim());
+  }
+
+  function isConfigured() {
+    return hasEndpoint() || hasDirect();
   }
 
   function escapeHtml(value) {
@@ -37,8 +45,23 @@
     }
   }
 
+  async function sendEndpoint(body) {
+    if (!hasEndpoint()) return false;
+    const url = String(cfg().REPORT_ENDPOINT).trim();
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(body)
+      });
+      return res.ok;
+    } catch (error) {
+      return false;
+    }
+  }
+
   async function sendRaw(text) {
-    if (!isConfigured()) return false;
+    if (!hasDirect()) return false;
     const c = cfg();
     const token = String(c.TELEGRAM_BOT_TOKEN).trim();
     const chatId = String(c.TELEGRAM_CHAT_ID).trim();
@@ -66,7 +89,21 @@
     let sent = 0;
     const remaining = [];
     for (let i = 0; i < queue.length; i += 1) {
-      const ok = await sendRaw(queue[i].text);
+      const item = queue[i];
+      let ok = false;
+      if (item.mode === 'endpoint') {
+        if (!hasEndpoint()) {
+          remaining.push(item);
+          continue;
+        }
+        ok = await sendEndpoint(item.body);
+      } else {
+        if (!hasDirect()) {
+          remaining.push(item);
+          continue;
+        }
+        ok = await sendRaw(item.text);
+      }
       if (ok) {
         sent += 1;
       } else {
@@ -85,6 +122,30 @@
     const hh = String(date.getHours()).padStart(2, '0');
     const mm = String(date.getMinutes()).padStart(2, '0');
     return `${d}/${m}/${y} ${hh}:${mm}`;
+  }
+
+  function buildAttemptBody(payload) {
+    const { profile, exam, result, elapsedSeconds, tabSwitches, attemptNo, levelInfo } = payload;
+    const totalQuestions = (exam.multipleChoice?.length || 0) + (exam.trueFalse?.length || 0) + (exam.shortAnswer?.length || 0);
+    return {
+      type: 'attempt',
+      name: String(profile.name || 'Ẩn danh').slice(0, 40),
+      className: String(profile.className || '').slice(0, 12),
+      examTitle: String(exam.title || '').slice(0, 80),
+      examCode: String(exam.code || '').slice(0, 24),
+      challengeCode: exam.challengeCode ? String(exam.challengeCode).slice(0, 24) : '',
+      attemptNo: attemptNo ? Number(attemptNo) : null,
+      score: Number(result.total || 0),
+      correctCount: Number(result.correctCount || 0),
+      totalQuestions,
+      elapsedSeconds: Math.max(0, Math.round(elapsedSeconds || 0)),
+      tabSwitches: Math.max(0, Number(tabSwitches || 0)),
+      weakLessons: (result.weakLessons || []).map(w => ({ lesson: Number(w.lesson), count: Number(w.count) })),
+      level: Number(levelInfo?.level || 1),
+      xp: Number(profile.xp || 0),
+      streak: Number(profile.streak || 0),
+      sentAt: formatTimeStamp()
+    };
   }
 
   function formatAttemptMessage(payload) {
@@ -122,6 +183,20 @@
     if (c.SEND_ALL_ATTEMPTS === false && !allowedWhenFiltered.includes(kind)) {
       return { status: 'skipped' };
     }
+
+    if (hasEndpoint()) {
+      const body = buildAttemptBody(payload);
+      const ok = await sendEndpoint(body);
+      if (ok) {
+        flushQueue();
+        return { status: 'sent' };
+      }
+      const queue = readQueue();
+      queue.push({ mode: 'endpoint', body, ts: Date.now() });
+      writeQueue(queue);
+      return { status: 'queued' };
+    }
+
     const text = formatAttemptMessage(payload);
     const ok = await sendRaw(text);
     if (ok) {
@@ -129,13 +204,16 @@
       return { status: 'sent' };
     }
     const queue = readQueue();
-    queue.push({ text, ts: Date.now() });
+    queue.push({ mode: 'direct', text, ts: Date.now() });
     writeQueue(queue);
     return { status: 'queued' };
   }
 
   async function sendTest() {
     if (!isConfigured()) return false;
+    if (hasEndpoint()) {
+      return sendEndpoint({ type: 'test' });
+    }
     return sendRaw('✅ Trạm Hóa 11 đã kết nối Telegram thành công!');
   }
 
