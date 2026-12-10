@@ -1,0 +1,16 @@
+{
+  "name": "Trạm Hóa 11",
+  "short_name": "Trạm Hóa",
+  "description": "Luyện đề Hóa học 11 Kết nối tri thức, phòng thi đấu lớp và sổ tay kiến thức.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#f3efe6",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

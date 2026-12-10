@@ -219,6 +219,25 @@
     });
   }
 
+  function spawnConfetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colors = ['#dff24a', '#1d5c68', '#c3482d', '#102a2e', '#f5b700'];
+    const wrap = document.createElement('div');
+    wrap.className = 'confetti-layer';
+    wrap.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 60; i += 1) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti';
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.backgroundColor = colors[i % colors.length];
+      piece.style.animationDelay = `${Math.random() * 0.5}s`;
+      piece.style.animationDuration = `${1.9 + Math.random() * 0.8}s`;
+      wrap.appendChild(piece);
+    }
+    document.body.appendChild(wrap);
+    setTimeout(() => wrap.remove(), 2900);
+  }
+
   function renderResults(exam, result, extra = {}) {
     const weakTopics = result.weakTopics.length
       ? result.weakTopics.slice(0, 6).map(item => `<li><span>${escapeHtml(item.topic)}</span><strong>${item.count} câu</strong></li>`).join('')
@@ -239,16 +258,23 @@
     const totalCount = totalQuestionCount(exam);
 
     let actions = '<button class="button button--primary" type="button" data-result-action="retry">Làm lại đề này</button><button class="button button--dark" type="button" data-result-action="new">Tạo đề mới</button><button class="button button--quiet" type="button" data-result-action="home">Chọn đề khác</button>';
-    if (isLessonExam || (exam.kind === 'lesson' && isScaled)) {
+    if (exam.kind === 'challenge' || exam.kind === 'daily') {
+      const nextTry = (extra.attemptNo || 1) + 1;
+      actions = `<button class="button button--primary" type="button" data-result-action="retry">Làm lại (lượt #${nextTry} vẫn được báo)</button><button class="button button--quiet" type="button" data-result-action="home">Về trang chủ</button>`;
+    } else if (exam.kind === 'quick') {
+      actions = '<button class="button button--primary" type="button" data-start="quick">Luyện nhanh tiếp</button><button class="button button--quiet" type="button" data-result-action="home">Về trang chủ</button>';
+    } else if (isLessonExam || (exam.kind === 'lesson' && isScaled)) {
       actions = '<button class="button button--primary" type="button" data-result-action="retry">Làm lại bài này</button><button class="button button--dark" type="button" data-result-action="new-selected">Tạo đề khác cùng phạm vi</button><button class="button button--quiet" type="button" data-result-action="home">Chọn bài khác</button>';
     } else if (exam.kind === 'mistakes') {
-      actions = '<button class="button button--primary" type="button" data-start="mistakes">Ôn tiếp Sổ lỗi</button><button class="button button--dark" type="button" data-view="history">Xem Sổ lỗi &amp; Lịch sử</button><button class="button button--quiet" type="button" data-result-action="home">Về trang chủ</button>';
+      actions = '<button class="button button--primary" type="button" data-start="mistakes">Ôn tiếp Sổ lỗi</button><button class="button button--dark" type="button" data-view="history">Xem Thành tích &amp; Sổ lỗi</button><button class="button button--quiet" type="button" data-result-action="home">Về trang chủ</button>';
     }
 
     let breakdown = '';
     if (isLessonExam) {
-      const selectedLessonLabel = exam.selectedLessons.map(number => `Bài ${number}`).join(', ');
-      breakdown = `<div><span>Đúng</span><strong>${result.correctCount} / ${totalCount} câu</strong></div><div><span>Sai hoặc bỏ trống</span><strong>${result.incorrect.length} câu</strong></div><div><span>Phạm vi</span><strong>${escapeHtml(selectedLessonLabel)}</strong></div><div><span>Câu cần xem lại</span><strong>${result.incorrect.length}</strong></div>`;
+      const scopeLabel = exam.challengeCode
+        ? `Phòng ${exam.challengeCode}`
+        : (exam.selectedLessons || []).map(number => `Bài ${number}`).join(', ');
+      breakdown = `<div><span>Đúng</span><strong>${result.correctCount} / ${totalCount} câu</strong></div><div><span>Sai hoặc bỏ trống</span><strong>${result.incorrect.length} câu</strong></div><div><span>Phạm vi</span><strong>${escapeHtml(scopeLabel)}</strong></div><div><span>Câu cần xem lại</span><strong>${result.incorrect.length}</strong></div>`;
     } else if (isScaled) {
       breakdown = `<div><span>Phần I (TN)</span><strong>${result.sections.multipleChoice.toFixed(2).replace('.', ',')} đ</strong></div><div><span>Phần II (Đ–S)</span><strong>${result.sections.trueFalse.toFixed(2).replace('.', ',')} đ</strong></div><div><span>Phần III (Ngắn)</span><strong>${result.sections.shortAnswer.toFixed(2).replace('.', ',')} đ</strong></div><div><span>Số câu đúng</span><strong>${result.correctCount} / ${totalCount}</strong></div>`;
     } else {
@@ -259,8 +285,22 @@
       ? `<div class="mastered-banner">Bạn vừa khắc phục được <strong>${extra.removedMistakesCount}</strong> câu hỏi khỏi Sổ lỗi!</div>`
       : '';
 
+    const badgesHtml = (extra.newBadges || []).length
+      ? `<div class="reward-badges">${extra.newBadges.map(b => `<span>${b.icon} Mở khóa: <strong>${escapeHtml(b.title)}</strong></span>`).join('')}</div>`
+      : '';
+    const rewardStrip = typeof extra.xpGained === 'number'
+      ? `<div class="reward-strip">
+          <div>
+            <strong>+${extra.xpGained} XP</strong>
+            ${extra.levelUp ? `<span class="level-up-pill">🎉 Lên cấp ${extra.levelInfo.level}: ${escapeHtml(extra.levelInfo.title)}</span>` : `<span>Cấp ${extra.levelInfo.level} · ${escapeHtml(extra.levelInfo.title)}</span>`}
+          </div>
+          ${badgesHtml}
+        </div>`
+      : '';
+
     document.querySelector('#result-content').innerHTML = `
       ${removedBanner}
+      ${rewardStrip}
       <header class="result-hero">
         <div><p class="eyebrow">Kết quả · ${escapeHtml(exam.title)}</p><h1 id="result-title">${result.total.toFixed(2).replace('.', ',')}<span>/10</span></h1><p>${scoreMessage(result.total)}</p></div>
         <div class="result-actions">${actions}</div>
@@ -274,7 +314,7 @@
           <p class="eyebrow">Nên học kĩ</p>
           <h2>Chủ đề mất điểm</h2>
           <ul>${weakTopics}</ul>
-          <p>Mọi câu làm sai đã được lưu tự động vào mục <strong>Sổ lỗi &amp; Lịch sử</strong> để bạn luyện lại sau 1–3–7 ngày.</p>
+          <p>Mọi câu làm sai đã được lưu tự động vào mục <strong>Thành tích</strong> để bạn luyện lại sau 1–3–7 ngày.</p>
         </aside>
         <section class="review-list" aria-labelledby="review-title">
           <div class="review-heading">
@@ -290,6 +330,10 @@
           ${reviewBody}
         </section>
       </div>`;
+
+    if (result.total >= 8) {
+      spawnConfetti();
+    }
   }
 
   function buildLessonDeck(lesson) {
@@ -395,11 +439,15 @@
     const checklist = guide.examChecklist.map(item => `<li>${escapeHtml(item)}</li>`).join('');
     const quickWins = guide.quickWins.map(item => `<article><span>Bài ${item.lesson}</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.method)}</p></article>`).join('');
     document.querySelector('#study-content').innerHTML = `
+      <div id="molar-calc-slot"></div>
       <section class="study-principles">${principles}</section>
       <section class="quick-wins"><header><p class="eyebrow">Nhận dạng trong 10 giây</p><h2>Lối vào nhanh cho từng bài</h2></header><div>${quickWins}</div></section>
       <section class="study-schedule"><header><p class="eyebrow">Kế hoạch 7 ngày</p><h2>Ôn xen kẽ, không dồn một mạch</h2></header><div>${schedule}</div></section>
       <section class="exam-checklist"><div><p class="eyebrow">Trước khi nộp</p><h2>Checklist 90 giây cuối</h2></div><ol>${checklist}</ol></section>
       <footer class="knowledge-sources"><span>Nguồn phương pháp học</span>${guide.sources.map(source => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.title)}</a>`).join('')}</footer>`;
+    if (window.ChemTools) {
+      window.ChemTools.renderMolarCalculator(document.querySelector('#molar-calc-slot'));
+    }
   }
 
   function formatDateTime(ts) {
@@ -421,6 +469,27 @@
   }
 
   function renderHistoryView(history, mistakes, stats) {
+    const profile = window.Profile ? window.Profile.get() : { name: '', className: '', xp: 0, streak: 0, badges: [] };
+    const lv = window.Profile ? window.Profile.levelInfo(profile.xp) : { level: 1, title: 'Tân binh phòng lab', current: 0, next: 100, progress: 0 };
+    const earnedSet = new Set(profile.badges || []);
+    const allBadges = window.Profile ? window.Profile.BADGES : [];
+    const badgesHtml = allBadges.map(b => {
+      const unlocked = earnedSet.has(b.id);
+      return `<article class="badge-card${unlocked ? ' is-unlocked' : ''}">
+        <span class="badge-card__icon" aria-hidden="true">${b.icon}</span>
+        <div>
+          <strong>${escapeHtml(b.title)}</strong>
+          <p>${escapeHtml(b.desc)}</p>
+        </div>
+      </article>`;
+    }).join('');
+
+    const tgConnected = window.TeacherReport && window.TeacherReport.isConfigured();
+    const teacherName = (window.HOA11_CONFIG && window.HOA11_CONFIG.TEACHER_NAME) || 'Thầy/Cô';
+    const tgBanner = tgConnected
+      ? `<div class="tg-status tg-status--on">✅ Đã kết nối gửi báo cáo kết quả tự động cho <strong>${escapeHtml(teacherName)}</strong> qua Telegram.</div>`
+      : `<div class="tg-status tg-status--off">ℹ️ Chưa cấu hình Telegram giáo viên (xem <code>HUONG-DAN-TELEGRAM.md</code> để bật báo cáo tự động).</div>`;
+
     const kindLabels = { mcq: 'Trắc nghiệm', tf: 'Đúng – Sai', short: 'Trả lời ngắn' };
     const mistakesList = mistakes.length
       ? mistakes.map(item => {
@@ -459,15 +528,39 @@
 
     document.querySelector('#history-content').innerHTML = `
       <header class="study-hero">
-        <div><p class="eyebrow">Theo dõi tiến bộ · Sổ lỗi 1–3–7</p><h1 id="history-title">Sổ lỗi và Lịch sử làm bài.</h1></div>
-        <p>Hệ thống ghi nhận các câu bạn sai để tạo thành đề ôn riêng, đồng thời lưu điểm qua từng lượt luyện tập trên trình duyệt này.</p>
+        <div><p class="eyebrow">Hồ sơ học tập · XP &amp; Huy hiệu</p><h1 id="history-title">Thành tích và Sổ lỗi.</h1></div>
+        <p>Theo dõi cấp bậc, chuỗi ngày học liên tiếp, huy hiệu mở khóa, danh sách câu hay sai và lịch sử 30 lượt nộp gần nhất.</p>
       </header>
+
+      <section class="profile-card" aria-label="Hồ sơ học sinh">
+        <div class="profile-card__main">
+          <div>
+            <p class="eyebrow">Cấp ${lv.level} · ${escapeHtml(lv.title)}</p>
+            <h2>${escapeHtml(profile.name || 'Chưa nhập tên')} ${profile.className ? `<small>· Lớp ${escapeHtml(profile.className)}</small>` : ''}</h2>
+            <p class="profile-card__streak">🔥 Chuỗi học: <strong>${profile.streak || 0} ngày</strong> · Tổng XP: <strong>${profile.xp || 0}</strong></p>
+          </div>
+          <button type="button" class="button button--quiet" data-edit-profile>${profile.name ? 'Đổi tên / lớp' : 'Nhập tên'}</button>
+        </div>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar" aria-hidden="true"><span style="width: ${lv.progress}%"></span></div>
+          <small>${lv.next ? `${lv.current}/${lv.next} XP tới cấp tiếp theo` : 'Đã đạt cấp tối đa!'}</small>
+        </div>
+      </section>
+
+      ${tgBanner}
 
       <section class="history-stats" aria-label="Thống kê luyện tập">
         <div><span>Số lượt đã nộp</span><strong>${stats.attemptCount}</strong></div>
         <div><span>Điểm trung bình</span><strong>${stats.attemptCount ? stats.averageScore.toFixed(2).replace('.', ',') : '—'}</strong></div>
         <div><span>Điểm cao nhất</span><strong>${stats.attemptCount ? stats.bestScore.toFixed(2).replace('.', ',') : '—'}</strong></div>
         <div><span>Câu trong sổ lỗi</span><strong>${stats.mistakeCount}</strong></div>
+      </section>
+
+      <section class="badges-section" aria-labelledby="badges-heading">
+        <div class="section-bar">
+          <div><p class="eyebrow">Bộ sưu tập</p><h2 id="badges-heading">Huy hiệu (${earnedSet.size}/${allBadges.length})</h2></div>
+        </div>
+        <div class="badge-grid">${badgesHtml}</div>
       </section>
 
       <section class="mistakes-section" aria-labelledby="mistakes-heading">
@@ -488,6 +581,15 @@
           </div>
         </div>
         <div class="history-list">${historyList}</div>
+      </section>
+
+      <section class="donate-banner-card">
+        <div>
+          <p class="eyebrow">Đồng hành cùng tác giả</p>
+          <h3>Thích Trạm Hóa 11? Gửi lời chúc hoặc mời tác giả ly cà phê ♥</h3>
+          <p>Web hoàn toàn miễn phí cho học sinh và giáo viên sử dụng.</p>
+        </div>
+        <button type="button" class="button button--primary" data-open-donate>Mở mã QR ủng hộ</button>
       </section>`;
   }
 

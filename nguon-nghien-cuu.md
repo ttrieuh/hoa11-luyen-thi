@@ -42,3 +42,9 @@ Trang học nên vận hành như một vòng kín: chọn bài → làm đề c
 - **Ngân hàng câu hỏi theo bài (`data/bank-v2.js`)** bổ sung thêm 90 câu lựa chọn, 12 nhóm đúng–sai và 18 câu trả lời ngắn, nâng ngân hàng bài học lên 35 câu lựa chọn/bài (210 câu), 20 nhóm đúng–sai và 30 câu trả lời ngắn.
 - **Chống lặp và chống nhớ vẹt vị trí đáp án**: `js/state.js` khử trùng lặp theo nội dung, ưu tiên rút các câu chưa xuất hiện trong lịch sử gần đây (`hoa11-seen-v1`), đồng thời xáo thứ tự A/B/C/D (giữ nguyên các câu có phương án tham chiếu vị trí như “Cả A và B”) và xáo thứ tự ý a/b/c/d trong phần đúng–sai.
 - **Khép kín vòng sửa lỗi**: tự động lưu các câu sai vào Sổ lỗi (`hoa11-mistakes-v1`) và lịch sử lượt làm (`hoa11-history-v1`), cho phép luyện tập lại đúng các câu hay sai, đánh dấu câu phân vân khi thi, nhảy thẳng từ câu sai về đúng bài học trong Sổ tay và ôn nhanh bằng Flashcard truy hồi.
+
+## Cập nhật v3 — 9 đề chuẩn, thi đấu đồng bộ và công cụ tự học
+
+- **Kho đề chuẩn mở rộng lên 9 đề (`exam1`–`exam9`)** trong `data/exams.js`, `data/more-exams.js` và `data/exams-v3.js`, mỗi đề giữ cấu trúc 18–4–6 trong 50 phút; các đề `exam3`–`exam9` phân bố cân bằng 3 câu lựa chọn và 1 câu ngắn cho mỗi bài (7, 8, 10, 11, 12, 13).
+- **Thi đấu lớp đồng bộ không cần máy chủ**: dùng hàm băm FNV-1a kết hợp PRNG `mulberry32` trên mã phòng hoặc ngày hiện tại để toàn bộ học sinh nhận cùng một đề và cùng thứ tự đáp án; kết quả và số lần rời tab có thể gửi về Telegram của giáo viên qua `js/telegram.js` (cấu hình trong `js/config.js`).
+- **Tăng động lực và công cụ học**: bổ sung chế độ Luyện nhanh phản hồi tức thì (`js/quiz.js`), XP – cấp bậc – huy hiệu (`js/profile.js`), Máy tính phân tử khối & % khối lượng (`js/tools.js`), hướng dẫn sử dụng 7 bước và bảng ủng hộ (`js/onboarding.js`).

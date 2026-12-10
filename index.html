@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trạm Hóa 11: luyện đề học kì I và tự chấm</title>
-  <meta name="description" content="Làm 6 bộ đề Hóa học 11 Kết nối tri thức đúng cấu trúc 18–4–6, ngân hàng mở rộng chống lặp, sổ lỗi và sổ tay 6 bài trọng tâm.">
+  <meta name="description" content="Làm 9 bộ đề Hóa học 11 Kết nối tri thức đúng cấu trúc 18–4–6, phòng thi đấu lớp báo cáo Telegram, sổ lỗi và sổ tay 6 bài trọng tâm.">
   <meta property="og:title" content="Trạm Hóa 11 — luyện đề học kì I">
-  <meta property="og:description" content="6 đề chuẩn, ngân hàng hơn 300 câu chống lặp, xáo đáp án, sổ lỗi và ôn lại đúng phần kiến thức còn yếu.">
+  <meta property="og:description" content="9 đề chuẩn, phòng thi đấu lớp, luyện nhanh 10 câu, XP huy hiệu và ôn lại đúng bài kiến thức còn yếu.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ttrieuh.github.io/hoa11-luyen-thi/share.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f3efe6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="canonical" href="https://ttrieuh.github.io/hoa11-luyen-thi/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -26,20 +28,25 @@
       <button type="button" data-view="home" class="is-active">Luyện đề</button>
       <button type="button" data-view="knowledge">Tổng hợp kiến thức</button>
       <button type="button" data-view="study">Cách học</button>
-      <button type="button" data-view="history">Sổ lỗi &amp; Lịch sử</button>
+      <button type="button" data-view="history">Thành tích</button>
     </nav>
     <div class="topbar__meta" aria-live="polite">
       <span id="active-exam-label">Sẵn sàng luyện đề</span>
       <span class="timer" id="timer" hidden>50:00</span>
+      <button type="button" class="icon-btn" data-open-tour aria-label="Hướng dẫn sử dụng" title="Hướng dẫn sử dụng">?</button>
+      <button type="button" class="icon-btn icon-btn--heart" data-open-donate aria-label="Ủng hộ Trạm Hóa" title="Ủng hộ Trạm Hóa">♥</button>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
     <section id="home-view" class="home-view" aria-labelledby="home-title">
       <div class="intro">
-        <p class="eyebrow">Ôn tập có đối chiếu · Bài 7, 8, 10, 11, 12, 13</p>
-        <h1 id="home-title">Làm một lượt. Biết chính xác mình hổng ở đâu.</h1>
-        <p>Kho 6 đề chuẩn cấu trúc 18–4–6 cùng ngân hàng hơn 300 câu hỏi bám sát Kết nối tri thức. Hệ thống xáo đáp án, ưu tiên câu chưa gặp, tự lưu sổ lỗi và nối thẳng về đúng bài cần học lại.</p>
+        <div class="intro-top">
+          <p class="eyebrow" id="home-greeting">Chào bạn! · Bài 7, 8, 10, 11, 12, 13</p>
+          <div id="home-profile-chip" class="home-profile-chip" hidden></div>
+        </div>
+        <h1 id="home-title">Làm đề chuẩn. Thi đấu cùng cả lớp.</h1>
+        <p>Kho 9 bộ đề cấu trúc 18–4–6 cùng hơn 300 câu hỏi bám sát Kết nối tri thức. Tự xáo đáp án, gửi kết quả về Telegram giáo viên và nối lỗi sai về đúng bài cần học lại.</p>
         <div class="score-map" aria-label="Cấu trúc điểm">
           <span><strong>4,5</strong> Chọn đáp án</span>
           <span><strong>4,0</strong> Đúng – sai</span>
@@ -50,6 +57,36 @@
 
       <div id="resume-panel" class="resume-panel" hidden></div>
       <div id="mistake-banner" class="mistake-banner" hidden></div>
+
+      <section class="quick-actions" aria-label="Chế độ luyện tập nhanh">
+        <article class="quick-card quick-card--challenge">
+          <div class="quick-card__head"><span>🏁</span><strong>Phòng thi đấu lớp</strong></div>
+          <p>Nhập mã phòng thầy/cô đưa để cả lớp làm cùng một đề và gửi điểm về Telegram.</p>
+          <form id="challenge-form" class="challenge-form" novalidate>
+            <input type="text" id="challenge-code" placeholder="VD: 11A1-TUAN1" maxlength="20" autocomplete="off" aria-label="Mã phòng thi đấu">
+            <button type="submit" class="button button--primary">Vào phòng</button>
+          </form>
+          <p id="challenge-error" class="form-error form-error--left" role="alert" hidden></p>
+        </article>
+
+        <article class="quick-card">
+          <div class="quick-card__head"><span>📅</span><strong>Thử thách hằng ngày</strong></div>
+          <p>10 câu trắc nghiệm chung cho cả lớp mỗi ngày trong 10 phút, chấm ngay từng câu.</p>
+          <button type="button" class="button button--dark" data-start="daily">Thi hôm nay</button>
+        </article>
+
+        <article class="quick-card">
+          <div class="quick-card__head"><span>⚡</span><strong>Luyện nhanh 10 câu</strong></div>
+          <p>Chế độ luyện tốc độ với phản hồi đúng–sai và giải thích ngay sau mỗi câu.</p>
+          <button type="button" class="button button--primary" data-start="quick">Bắt đầu nhanh</button>
+        </article>
+
+        <article class="quick-card">
+          <div class="quick-card__head"><span>🎲</span><strong>Đề luyện mới chống lặp</strong></div>
+          <p>28 câu chuẩn 50 phút, ưu tiên rút những câu bạn chưa làm từ toàn bộ kho đề.</p>
+          <button type="button" class="button button--quiet" data-start="practice">Tạo đề 28 câu</button>
+        </article>
+      </section>
 
       <section class="lesson-builder" aria-labelledby="lesson-builder-title">
         <div class="lesson-builder__intro">
@@ -88,8 +125,8 @@
 
       <div class="exam-picker-header">
         <div>
-          <p class="eyebrow">Bộ đề chuẩn &amp; Đề trộn thông minh</p>
-          <h2>Chọn đề thi 50 phút</h2>
+          <p class="eyebrow">9 bộ đề chuẩn 50 phút &amp; Đề tổng hợp</p>
+          <h2>Chọn đề thi cấu trúc 18–4–6</h2>
         </div>
         <label class="shuffle-toggle">
           <input type="checkbox" id="shuffle-fixed-choices" checked>
@@ -97,44 +134,82 @@
         </label>
       </div>
 
-      <div class="exam-picker" aria-label="Chọn đề thi">
-        <article class="exam-row">
-          <div><span class="exam-row__code">Mã 0001</span><h2>Đề ôn số 01</h2><p>28 câu · 50 phút · Sulfur và đại cương hữu cơ</p></div>
+      <div class="exam-grid" aria-label="Chọn đề thi">
+        <article class="exam-card" data-exam-card="exam-01">
+          <div class="exam-card__top"><span class="exam-row__code">Mã 0001</span><span class="diff-pill diff-pill--easy">Cơ bản</span></div>
+          <h3>Đề ôn số 01</h3>
+          <p>Sulfur và đại cương hữu cơ theo cấu trúc mẫu.</p>
+          <div class="exam-card__status"></div>
           <button class="button button--primary" type="button" data-start="exam1">Bắt đầu đề 01</button>
         </article>
-        <article class="exam-row">
-          <div><span class="exam-row__code">Mã 0225</span><h2>Đề mẫu số 02</h2><p>28 câu · 50 phút · Đúng cấu trúc và thang điểm gốc</p></div>
+        <article class="exam-card" data-exam-card="exam-02">
+          <div class="exam-card__top"><span class="exam-row__code">Mã 0225</span><span class="diff-pill diff-pill--easy">Cơ bản</span></div>
+          <h3>Đề mẫu số 02</h3>
+          <p>Đúng cấu trúc và thang điểm gốc học kì I.</p>
+          <div class="exam-card__status"></div>
           <button class="button button--primary" type="button" data-start="exam2">Bắt đầu đề 02</button>
         </article>
-        <article class="exam-row">
-          <div><span class="exam-row__code">Mã 0312</span><h2>Đề chuẩn số 03</h2><p>28 câu · 50 phút · Trọng tâm cốt lõi SGK, cân bằng 6 bài</p></div>
+        <article class="exam-card" data-exam-card="exam-03">
+          <div class="exam-card__top"><span class="exam-row__code">Mã 0312</span><span class="diff-pill diff-pill--easy">Cơ bản</span></div>
+          <h3>Đề chuẩn số 03</h3>
+          <p>Trọng tâm cốt lõi SGK, phân bố đều 6 bài.</p>
+          <div class="exam-card__status"></div>
           <button class="button button--primary" type="button" data-start="exam3">Bắt đầu đề 03</button>
         </article>
-        <article class="exam-row">
-          <div><span class="exam-row__code">Mã 0418</span><h2>Đề chuẩn số 04</h2><p>28 câu · 50 phút · Thực nghiệm, nhận biết ion, phổ IR/MS &amp; tách chiết</p></div>
+        <article class="exam-card" data-exam-card="exam-04">
+          <div class="exam-card__top"><span class="exam-row__code">Mã 0418</span><span class="diff-pill diff-pill--mid">Trung bình</span></div>
+          <h3>Đề chuẩn số 04</h3>
+          <p>Thực nghiệm, nhận biết ion, phổ IR/MS &amp; tách chiết.</p>
+          <div class="exam-card__status"></div>
           <button class="button button--primary" type="button" data-start="exam4">Bắt đầu đề 04</button>
         </article>
-        <article class="exam-row">
-          <div><span class="exam-row__code">Mã 0524</span><h2>Đề chuẩn số 05</h2><p>28 câu · 50 phút · Bẫy lý thuyết &amp; bài toán hiệu suất, lập CTPT</p></div>
+        <article class="exam-card" data-exam-card="exam-05">
+          <div class="exam-card__top"><span class="exam-row__code">Mã 0524</span><span class="diff-pill diff-pill--hard">Nâng cao</span></div>
+          <h3>Đề chuẩn số 05</h3>
+          <p>Bẫy lý thuyết, bài toán hiệu suất &amp; lập CTPT.</p>
+          <div class="exam-card__status"></div>
           <button class="button button--primary" type="button" data-start="exam5">Bắt đầu đề 05</button>
         </article>
-        <article class="exam-row">
-          <div><span class="exam-row__code">Mã 0630</span><h2>Đề chuẩn số 06</h2><p>28 câu · 50 phút · Vận dụng thực tiễn &amp; tổng ôn học kì I</p></div>
+        <article class="exam-card" data-exam-card="exam-06">
+          <div class="exam-card__top"><span class="exam-row__code">Mã 0630</span><span class="diff-pill diff-pill--mid">Trung bình</span></div>
+          <h3>Đề chuẩn số 06</h3>
+          <p>Vận dụng thực tiễn &amp; tổng ôn học kì I.</p>
+          <div class="exam-card__status"></div>
           <button class="button button--primary" type="button" data-start="exam6">Bắt đầu đề 06</button>
         </article>
-        <article class="exam-row exam-row--practice">
-          <div><span class="exam-row__code">Chống lặp thông minh</span><h2>Đề luyện mới</h2><p>Rút ngẫu nhiên 18 + 4 + 6 câu từ toàn kho 6 đề &amp; ngân hàng mở rộng, ưu tiên câu chưa gặp</p></div>
-          <button class="button button--dark" type="button" data-start="practice">Tạo đề mới</button>
+        <article class="exam-card" data-exam-card="exam-07">
+          <div class="exam-card__top"><span class="exam-row__code">Mã 0736</span><span class="diff-pill diff-pill--mid">Trung bình</span></div>
+          <h3>Đề chuẩn số 07</h3>
+          <p>Thông hiểu &amp; vận dụng: oleum, chiết lặp, đồng phân.</p>
+          <div class="exam-card__status"></div>
+          <button class="button button--primary" type="button" data-start="exam7">Bắt đầu đề 07</button>
         </article>
-        <article class="exam-row exam-row--semester">
-          <div><span class="exam-row__code">Ngân hàng mở rộng</span><h2>Đề cuối kì I tổng hợp</h2><p>28 câu · 50 phút · Phân bố đều đúng 3 câu trắc nghiệm + 1 câu ngắn mỗi bài</p></div>
-          <button class="button button--primary" type="button" data-start="semester">Tạo đề cuối kì</button>
+        <article class="exam-card" data-exam-card="exam-08">
+          <div class="exam-card__top"><span class="exam-row__code">Mã 0842</span><span class="diff-pill diff-pill--hard">Nâng cao</span></div>
+          <h3>Đề chuẩn số 08</h3>
+          <p>Thi thử cuối kì vận dụng cao &amp; bảo toàn electron.</p>
+          <div class="exam-card__status"></div>
+          <button class="button button--primary" type="button" data-start="exam8">Bắt đầu đề 08</button>
+        </article>
+        <article class="exam-card" data-exam-card="exam-09">
+          <div class="exam-card__top"><span class="exam-row__code">Mã 0948</span><span class="diff-pill diff-pill--easy">Cơ bản</span></div>
+          <h3>Đề chuẩn số 09</h3>
+          <p>Lấy gốc nhận biết &amp; củng cố nền tảng 6 bài.</p>
+          <div class="exam-card__status"></div>
+          <button class="button button--primary" type="button" data-start="exam9">Bắt đầu đề 09</button>
+        </article>
+        <article class="exam-card exam-card--semester">
+          <div class="exam-card__top"><span class="exam-row__code">Ngân hàng mở rộng</span><span class="diff-pill diff-pill--mid">Tổng hợp</span></div>
+          <h3>Đề cuối kì I tổng hợp</h3>
+          <p>Rút cân bằng đúng 3 câu trắc nghiệm + 1 câu ngắn mỗi bài.</p>
+          <div class="exam-card__status">Luôn làm mới mỗi lượt</div>
+          <button class="button button--dark" type="button" data-start="semester">Tạo đề cuối kì</button>
         </article>
       </div>
 
       <aside class="how-score" aria-labelledby="score-title">
         <h2 id="score-title">Cách tính điểm được giữ nguyên</h2>
-        <p>Phần I và III: mỗi câu đúng được 0,25 điểm. Phần II: trong một câu đúng–sai, đúng 1 ý được 0,1; đúng 2 ý được 0,25; đúng 3 ý được 0,5; đúng cả 4 ý được 1,0 điểm. Với đề kiểm tra hỗn hợp theo bài hoặc ôn sổ lỗi, điểm được quy đổi giữ nguyên tỉ lệ về thang 10.</p>
+        <p>Phần I và III: mỗi câu đúng được 0,25 điểm. Phần II: trong một câu đúng–sai, đúng 1 ý được 0,1; đúng 2 ý được 0,25; đúng 3 ý được 0,5; đúng cả 4 ý được 1,0 điểm. Với đề kiểm tra hỗn hợp theo bài, luyện nhanh hoặc ôn sổ lỗi, điểm được quy đổi giữ nguyên tỉ lệ về thang 10.</p>
       </aside>
     </section>
 
@@ -151,8 +226,8 @@
 
     <section id="study-view" class="study-view" hidden aria-labelledby="study-title">
       <header class="study-hero">
-        <div><p class="eyebrow">Học ít vòng hơn, nhớ lâu hơn</p><h1 id="study-title">Cách học và làm dạng bài.</h1></div>
-        <p>Nhận dạng dạng bài, đi theo các bước cố định, tự kiểm bằng câu hỏi ngắn và ghi lại đúng lỗi đã mắc.</p>
+        <div><p class="eyebrow">Học ít vòng hơn, nhớ lâu hơn</p><h1 id="study-title">Cách học và công cụ Hóa 11.</h1></div>
+        <p>Nhận dạng dạng bài, đi theo các bước cố định, tự kiểm bằng máy tính phân tử khối và ghi lại đúng lỗi đã mắc.</p>
       </header>
       <div id="study-content"></div>
     </section>
@@ -160,6 +235,8 @@
     <section id="history-view" class="history-view" hidden aria-labelledby="history-title">
       <div id="history-content"></div>
     </section>
+
+    <section id="quiz-view" class="quiz-view" hidden aria-label="Luyện nhanh"></section>
 
     <section id="exam-view" class="exam-view" hidden aria-label="Bài làm">
       <aside class="exam-sidebar">
@@ -207,16 +284,81 @@
     </section>
   </main>
 
+  <div class="modal" id="tour-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <div class="modal__card modal__card--tour">
+      <div class="tour-head">
+        <span class="tour-step-count" id="tour-step-count">Bước 1/7</span>
+        <button type="button" class="button button--quiet modal-skip" data-tour-skip>Bỏ qua</button>
+      </div>
+      <div class="tour-icon" id="tour-step-icon" aria-hidden="true">🧪</div>
+      <h2 id="tour-title">Chào mừng đến với Trạm Hóa 11</h2>
+      <p id="tour-step-body" class="tour-body"></p>
+      <button type="button" id="tour-inline-action" class="button button--primary" hidden>Nhập tên ngay</button>
+      <div class="tour-dots" id="tour-dots" aria-hidden="true"></div>
+      <div class="modal__actions">
+        <button type="button" class="button button--quiet" data-tour-prev>← Quay lại</button>
+        <button type="button" class="button button--primary" data-tour-next>Tiếp →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="profile-modal" hidden role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal__card">
+      <p class="eyebrow">Hồ sơ học sinh</p>
+      <h2 id="profile-modal-title">Nhập tên để bắt đầu làm bài</h2>
+      <p class="modal__desc">Tên của bạn dùng để lưu bảng thành tích cá nhân, tích XP và gửi kết quả về Telegram của thầy/cô.</p>
+      <form id="profile-form" class="profile-form" novalidate>
+        <label>
+          <span>Họ và tên (bắt buộc)</span>
+          <input type="text" id="profile-name-input" maxlength="40" required placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="name">
+        </label>
+        <label>
+          <span>Lớp (không bắt buộc)</span>
+          <input type="text" id="profile-class-input" maxlength="12" placeholder="Ví dụ: 11A1">
+        </label>
+        <p id="profile-form-error" class="form-error form-error--left" role="alert" hidden>Vui lòng nhập tên ít nhất 2 ký tự.</p>
+        <div class="modal__actions">
+          <button type="button" class="button button--quiet" data-profile-later>Để sau</button>
+          <button type="submit" class="button button--primary">Lưu hồ sơ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="donate-modal" hidden role="dialog" aria-modal="true" aria-labelledby="donate-modal-title">
+    <div class="modal__card modal__card--donate">
+      <p class="eyebrow">Ủng hộ tác giả</p>
+      <h2 id="donate-modal-title">Gửi chút động lực cho Trạm Hóa 11 ♥</h2>
+      <figure class="donate-qr">
+        <img src="assets/donate-qr.jpg" alt="Mã QR ủng hộ BUI TRUONG TRIEU">
+        <figcaption><strong>BUI TRUONG TRIEU</strong></figcaption>
+      </figure>
+      <p class="donate-wish">Cảm ơn bạn đã đồng hành cùng Trạm Hóa 11! Mỗi sự ủng hộ dù nhỏ đều giúp mình duy trì và làm thêm nhiều đề hay hơn. Chúc bạn học thật vui, thi đâu đậu đó và điểm Hóa luôn rực rỡ ✨</p>
+      <p class="donate-note">Ủng hộ hoàn toàn tự nguyện — web luôn miễn phí.</p>
+      <div class="modal__actions">
+        <button type="button" class="button button--quiet" data-donate-hide-24h>Ẩn trong 24 giờ</button>
+        <button type="button" class="button button--primary" data-donate-close>Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script defer src="data/exams.js"></script>
   <script defer src="data/more-exams.js"></script>
+  <script defer src="data/exams-v3.js"></script>
   <script defer src="data/lessons.js"></script>
   <script defer src="data/extra-bank.js"></script>
   <script defer src="data/bank-v2.js"></script>
+  <script defer src="js/config.js"></script>
   <script defer src="js/state.js"></script>
   <script defer src="js/grading.js"></script>
+  <script defer src="js/profile.js"></script>
+  <script defer src="js/telegram.js"></script>
   <script defer src="js/ui.js"></script>
+  <script defer src="js/tools.js"></script>
+  <script defer src="js/quiz.js"></script>
+  <script defer src="js/onboarding.js"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>
