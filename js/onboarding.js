@@ -6,39 +6,39 @@
   const TOUR_STEPS = [
     {
       icon: '🧪',
-      title: 'Chào mừng đến với Trạm Hóa 11',
-      body: 'Trang luyện thi Hóa học 11 học kì I (bộ Kết nối tri thức), bám sát 6 bài trọng tâm: Bài 7, 8, 10, 11, 12 và 13. Bạn có thể xem hướng dẫn nhanh trong 30 giây hoặc bấm "Bỏ qua" nếu đã quen dùng.'
+      title: 'Chào mừng bạn đến với Trạm Hóa 11A10',
+      body: 'Góc luyện Hóa học 11 học kì I (bộ Kết nối tri thức) dành riêng cho 11A10, bám sát 6 bài trọng tâm: Bài 7, 8, 10, 11, 12 và 13. Lướt nhanh 30 giây hoặc bấm "Bỏ qua" nếu bạn đã rành rồi nha!'
     },
     {
       icon: '👤',
-      title: 'Nhập tên để lưu thành tích & báo cáo',
-      body: 'Trước khi làm bài lần đầu, hãy nhập tên (và lớp nếu muốn) để hệ thống lưu điểm, tích XP, huy hiệu và gửi kết quả về Telegram cho thầy/cô.',
+      title: 'Nhập tên để đua top 11A10',
+      body: 'Trước khi làm bài lần đầu, nhập tên của bạn để hệ thống lưu thành tích, tích XP, mở khóa huy hiệu và gửi điểm lên bảng đua top Telegram của lớp mình.',
       actionLabel: 'Nhập tên ngay'
     },
     {
       icon: '📚',
       title: '9 bộ đề chuẩn & Đề chống lặp',
-      body: 'Trang chủ có sẵn 9 đề chuẩn 18–4–6 (50 phút, thang 10) với tùy chọn xáo đáp án A/B/C/D. Mục "Đề luyện mới" tự động ưu tiên các câu bạn chưa gặp.'
+      body: 'Có sẵn 9 đề chuẩn 18–4–6 (50 phút, thang 10) tự xáo đáp án A/B/C/D. Mục "Đề luyện mới" còn tự ưu tiên những câu bạn chưa làm để khỏi bị quen mắt.'
     },
     {
       icon: '🏁',
-      title: 'Phòng thi đấu lớp & Thử thách hằng ngày',
-      body: 'Nhập mã phòng thi do thầy/cô cung cấp (hoặc bấm Thử thách hằng ngày) để cả lớp làm cùng một bộ đề giống hệt nhau. Kết quả và số lần rời tab sẽ được ghi nhận trong báo cáo.'
+      title: 'Phòng thi đấu 11A10 & Thử thách hằng ngày',
+      body: 'Nhập mã phòng chung (VD: 11A10-TUAN1) hoặc chơi Thử thách hằng ngày để cả lớp làm cùng một bộ đề giống hệt nhau. Kết quả và số lần rời tab sẽ được ghi lại để đua top công bằng.'
     },
     {
       icon: '☆',
-      title: 'Công cụ hỗ trợ trong khi làm bài',
-      body: 'Bạn có thể bấm "☆ Đánh dấu" ở những câu phân vân, lọc nhanh câu chưa làm ở thanh bên. Mọi đáp án tự lưu liên tục, bấm "Lưu và thoát" nếu cần tạm nghỉ.'
+      title: 'Mẹo nhỏ trong lúc làm bài',
+      body: 'Câu nào phân vân thì bấm "☆ Đánh dấu", rồi lọc câu chưa làm ở thanh bên cho đỡ sót. Bài làm tự lưu liên tục, bận việc cứ bấm "Lưu và thoát" nhé.'
     },
     {
       icon: '🛠️',
-      title: 'Sửa lỗi & Luyện nhanh 10 câu',
-      body: 'Sau khi nộp bài, bấm "Ôn lại Bài X" ở câu sai để nhảy thẳng về đúng bài lý thuyết. Câu sai tự vào Sổ lỗi để ôn lại; ngoài ra còn có chế độ "Luyện nhanh 10 câu" chấm từng câu ngay lập tức.'
+      title: 'Sửa lỗi nhanh & Luyện nhanh 10 câu',
+      body: 'Nộp bài xong bấm "Ôn lại Bài X" ở câu sai để nhảy thẳng về đúng bài lý thuyết. Câu sai tự vào Sổ lỗi để ôn lại; thích gọn lẹ thì chọn "Luyện nhanh 10 câu" chấm ngay từng câu.'
     },
     {
       icon: '⚖️',
       title: 'Sổ tay, Flashcard & Máy tính phân tử khối',
-      body: 'Vào "Tổng hợp kiến thức" để lật thẻ Flashcard ghi nhớ, vào "Cách học" để dùng Máy tính phân tử khối M, và theo dõi XP, chuỗi ngày, huy hiệu ở tab "Thành tích".'
+      body: 'Vào "Tổng hợp kiến thức" lật Flashcard, vào "Cách học" bấm Máy tính phân tử khối M siêu nhanh, và xem XP, chuỗi ngày, huy hiệu ở tab "Thành tích".'
     }
   ];
 
@@ -152,7 +152,6 @@
         form.addEventListener('submit', event => {
           event.preventDefault();
           const nameInput = form.querySelector('#profile-name-input');
-          const classInput = form.querySelector('#profile-class-input');
           const errorEl = form.querySelector('#profile-form-error');
           const name = String(nameInput.value || '').trim();
           if (name.length < 2) {
@@ -161,13 +160,13 @@
             return;
           }
           errorEl.hidden = true;
-          window.Profile.save({ name, className: String(classInput.value || '').trim() });
+          window.Profile.save({ name, className: '11A10' });
           closeModal(profileModal);
           const cb = profileCallback;
           profileCallback = null;
           document.dispatchEvent(new CustomEvent('hoa11:profile-updated'));
           if (typeof cb === 'function') cb();
-          else if (window.ExamUI) window.ExamUI.showToast(`Đã lưu hồ sơ: ${name}`);
+          else if (window.ExamUI) window.ExamUI.showToast(`Đã lưu tên: ${name}`);
         });
       }
     }
@@ -214,12 +213,10 @@
     profileCallback = typeof onSaved === 'function' ? onSaved : null;
     const modal = document.querySelector('#profile-modal');
     if (!modal) return;
-    const p = window.Profile ? window.Profile.get() : { name: '', className: '' };
+    const p = window.Profile ? window.Profile.get() : { name: '', className: '11A10' };
     const nameInput = modal.querySelector('#profile-name-input');
-    const classInput = modal.querySelector('#profile-class-input');
     const errorEl = modal.querySelector('#profile-form-error');
     if (nameInput) nameInput.value = p.name || '';
-    if (classInput) classInput.value = p.className || '';
     if (errorEl) errorEl.hidden = true;
     openModal(modal, '#profile-name-input');
   }

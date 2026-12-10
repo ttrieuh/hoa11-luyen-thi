@@ -47,7 +47,7 @@
   function defaultProfile() {
     return {
       name: '',
-      className: '',
+      className: '11A10',
       xp: 0,
       streak: 0,
       lastActiveDate: '',
@@ -60,7 +60,9 @@
     try {
       const raw = localStorage.getItem(PROFILE_KEY);
       if (!raw) return defaultProfile();
-      return { ...defaultProfile(), ...JSON.parse(raw) };
+      const merged = { ...defaultProfile(), ...JSON.parse(raw) };
+      if (!String(merged.className || '').trim()) merged.className = '11A10';
+      return merged;
     } catch (error) {
       return defaultProfile();
     }

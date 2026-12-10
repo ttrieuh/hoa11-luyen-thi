@@ -1,14 +1,14 @@
-# Trạm Hóa 11
+# Trạm Hóa 11A10
 
-Trang luyện Hóa học 11 học kì I theo bộ **Kết nối tri thức**, tập trung các Bài 7, 8, 10, 11, 12 và 13.
+Trang luyện Hóa học 11 học kì I theo bộ **Kết nối tri thức**, dành cho lớp **11A10**, tập trung các Bài 7, 8, 10, 11, 12 và 13.
 
 Trang web: <https://ttrieuh.github.io/hoa11-luyen-thi/>
 
 ## Chức năng
 
 - **9 bộ đề chuẩn (Đề 01 → Đề 09)** đúng cấu trúc 18–4–6 (50 phút, thang 10), đánh dấu tiến độ và điểm cao nhất từng đề, có tùy chọn tự động xáo thứ tự phương án A/B/C/D và ý đúng–sai.
-- **Phòng thi đấu lớp & Thử thách hằng ngày**: sinh đề đồng bộ theo mã phòng thi (cả lớp cùng một đề, cùng thứ tự câu/đáp án) và Thử thách 10 câu hằng ngày.
-- **Báo cáo tự động về Telegram giáo viên**: ghi nhận tên, lớp, điểm, thời gian làm, lượt thứ mấy và số lần rời tab (xem [HUONG-DAN-TELEGRAM.md](HUONG-DAN-TELEGRAM.md) để cài đặt).
+- **Phòng thi đấu 11A10 & Thử thách hằng ngày**: sinh đề đồng bộ theo mã phòng thi (cả lớp cùng một đề, cùng thứ tự câu/đáp án) và Thử thách 10 câu hằng ngày.
+- **Báo cáo tự động lên Telegram lớp**: ghi nhận tên, điểm, thời gian làm, lượt thứ mấy và số lần rời tab (xem [HUONG-DAN-TELEGRAM.md](HUONG-DAN-TELEGRAM.md) để cài đặt).
 - **Luyện nhanh 10 câu**: phản hồi đúng–sai và giải thích ngay sau từng câu kèm bộ đếm chuỗi đúng.
 - **Đề luyện mới chống lặp & Đề cuối kì I tổng hợp**: rút ưu tiên câu chưa gặp gần đây từ toàn kho 9 đề và hơn 210 câu theo bài.
 - **Kiểm tra theo bài chọn**: chọn 1–6 bài, tùy chọn **12 hoặc 20 câu**, dạng **Chỉ trắc nghiệm** hoặc **Hỗn hợp 3 phần**.

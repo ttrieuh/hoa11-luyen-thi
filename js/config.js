@@ -3,6 +3,6 @@ window.HOA11_CONFIG = {
   REPORT_ENDPOINT: 'https://hoa11-luyen-thi.bui439646.workers.dev',
   TELEGRAM_BOT_TOKEN: '',
   TELEGRAM_CHAT_ID: '',
-  TEACHER_NAME: 'Thầy/Cô',
+  TEACHER_NAME: '11A10',
   SEND_ALL_ATTEMPTS: true
 };

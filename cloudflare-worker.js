@@ -35,7 +35,7 @@ function formatAttemptText(data) {
     return null;
   }
 
-  const classLabel = String(data.className || '').trim().slice(0, 12) || '—';
+  const classLabel = String(data.className || '').trim().slice(0, 12) || '11A10';
   const examTitle = String(data.examTitle || 'Bài luyện tập').slice(0, 80);
   const examCode = String(data.examCode || '').slice(0, 24);
   const challengeCode = String(data.challengeCode || '').trim().slice(0, 24);
@@ -60,7 +60,7 @@ function formatAttemptText(data) {
     : '';
 
   return [
-    '🧪 <b>TRẠM HÓA 11 — KẾT QUẢ MỚI</b>',
+    '🧪 <b>TRẠM HÓA 11A10 — KẾT QUẢ MỚI</b>',
     `👤 <b>${escapeHtml(name)}</b> · Lớp ${escapeHtml(classLabel)}`,
     `📝 ${escapeHtml(examTitle)} (Mã ${escapeHtml(examCode)})${roomLine}`,
     `🏆 <b>${scoreStr}/10</b> · Đúng ${Math.round(correctCount)}/${Math.round(totalQuestions)}`,
@@ -107,7 +107,7 @@ export default {
 
     let text = '';
     if (data && data.type === 'test') {
-      text = '✅ Trạm Hóa 11 đã kết nối Telegram thành công qua Cloudflare Worker!';
+      text = '✅ Trạm Hóa 11A10 đã kết nối Telegram thành công qua Cloudflare Worker!';
     } else if (data && data.type === 'attempt') {
       text = formatAttemptText(data);
       if (!text) {

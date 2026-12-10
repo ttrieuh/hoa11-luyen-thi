@@ -130,7 +130,7 @@
     return {
       type: 'attempt',
       name: String(profile.name || 'Ẩn danh').slice(0, 40),
-      className: String(profile.className || '').slice(0, 12),
+      className: String(profile.className || '11A10').slice(0, 12),
       examTitle: String(exam.title || '').slice(0, 80),
       examCode: String(exam.code || '').slice(0, 24),
       challengeCode: exam.challengeCode ? String(exam.challengeCode).slice(0, 24) : '',
@@ -161,10 +161,10 @@
     const weakText = (result.weakLessons || []).length
       ? result.weakLessons.map(w => `Bài ${w.lesson} (${w.count})`).join(', ')
       : 'Không có';
-    const classLabel = profile.className ? escapeHtml(profile.className) : '—';
+    const classLabel = profile.className ? escapeHtml(profile.className) : '11A10';
 
     return [
-      '🧪 <b>TRẠM HÓA 11 — KẾT QUẢ MỚI</b>',
+      '🧪 <b>TRẠM HÓA 11A10 — KẾT QUẢ MỚI</b>',
       `👤 <b>${escapeHtml(profile.name || 'Ẩn danh')}</b> · Lớp ${classLabel}`,
       `📝 ${escapeHtml(exam.title)} (Mã ${escapeHtml(exam.code)})${roomLine}`,
       `🏆 <b>${scoreStr}/10</b> · Đúng ${result.correctCount}/${totalQuestions}`,
@@ -214,7 +214,7 @@
     if (hasEndpoint()) {
       return sendEndpoint({ type: 'test' });
     }
-    return sendRaw('✅ Trạm Hóa 11 đã kết nối Telegram thành công!');
+    return sendRaw('✅ Trạm Hóa 11A10 đã kết nối Telegram thành công!');
   }
 
   window.TeacherReport = { isConfigured, sendAttempt, flushQueue, sendTest };

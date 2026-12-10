@@ -485,10 +485,9 @@
     }).join('');
 
     const tgConnected = window.TeacherReport && window.TeacherReport.isConfigured();
-    const teacherName = (window.HOA11_CONFIG && window.HOA11_CONFIG.TEACHER_NAME) || 'Thầy/Cô';
     const tgBanner = tgConnected
-      ? `<div class="tg-status tg-status--on">✅ Đã kết nối gửi báo cáo kết quả tự động cho <strong>${escapeHtml(teacherName)}</strong> qua Telegram.</div>`
-      : `<div class="tg-status tg-status--off">ℹ️ Chưa cấu hình Telegram giáo viên (xem <code>HUONG-DAN-TELEGRAM.md</code> để bật báo cáo tự động).</div>`;
+      ? `<div class="tg-status tg-status--on">✅ Đã kết nối bảng điểm đua top lớp <strong>11A10</strong> qua Telegram.</div>`
+      : `<div class="tg-status tg-status--off">ℹ️ Chưa bật kết nối Telegram lớp 11A10 (xem <code>HUONG-DAN-TELEGRAM.md</code> nếu cần cài đặt).</div>`;
 
     const kindLabels = { mcq: 'Trắc nghiệm', tf: 'Đúng – Sai', short: 'Trả lời ngắn' };
     const mistakesList = mistakes.length
@@ -532,14 +531,14 @@
         <p>Theo dõi cấp bậc, chuỗi ngày học liên tiếp, huy hiệu mở khóa, danh sách câu hay sai và lịch sử 30 lượt nộp gần nhất.</p>
       </header>
 
-      <section class="profile-card" aria-label="Hồ sơ học sinh">
+      <section class="profile-card" aria-label="Hồ sơ thành viên">
         <div class="profile-card__main">
           <div>
             <p class="eyebrow">Cấp ${lv.level} · ${escapeHtml(lv.title)}</p>
-            <h2>${escapeHtml(profile.name || 'Chưa nhập tên')} ${profile.className ? `<small>· Lớp ${escapeHtml(profile.className)}</small>` : ''}</h2>
+            <h2>${escapeHtml(profile.name || 'Chưa nhập tên')} <small>· ${escapeHtml(profile.className || '11A10')}</small></h2>
             <p class="profile-card__streak">🔥 Chuỗi học: <strong>${profile.streak || 0} ngày</strong> · Tổng XP: <strong>${profile.xp || 0}</strong></p>
           </div>
-          <button type="button" class="button button--quiet" data-edit-profile>${profile.name ? 'Đổi tên / lớp' : 'Nhập tên'}</button>
+          <button type="button" class="button button--quiet" data-edit-profile>${profile.name ? 'Đổi tên' : 'Nhập tên'}</button>
         </div>
         <div class="xp-bar-wrap">
           <div class="xp-bar" aria-hidden="true"><span style="width: ${lv.progress}%"></span></div>
@@ -585,9 +584,9 @@
 
       <section class="donate-banner-card">
         <div>
-          <p class="eyebrow">Đồng hành cùng tác giả</p>
-          <h3>Thích Trạm Hóa 11? Gửi lời chúc hoặc mời tác giả ly cà phê ♥</h3>
-          <p>Web hoàn toàn miễn phí cho học sinh và giáo viên sử dụng.</p>
+          <p class="eyebrow">Góc ủng hộ nhỏ · 11A10</p>
+          <h3>Thấy web ôn Hóa tiện? Mời mình ly trà sữa nhé ♥</h3>
+          <p>Web tự làm dành riêng cho anh em 11A10 cùng ôn thi, hoàn toàn miễn phí.</p>
         </div>
         <button type="button" class="button button--primary" data-open-donate>Mở mã QR ủng hộ</button>
       </section>`;

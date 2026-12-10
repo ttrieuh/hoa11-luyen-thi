@@ -166,8 +166,8 @@
     const profile = window.Profile ? window.Profile.get() : { name: '', xp: 0, streak: 0 };
     if (greeting) {
       greeting.textContent = profile.name
-        ? `Chào ${profile.name}! · Bài 7, 8, 10, 11, 12, 13`
-        : 'Chào bạn! · Bài 7, 8, 10, 11, 12, 13';
+        ? `Chào ${profile.name}! · Lớp 11A10`
+        : 'Chào 11A10! · Bài 7, 8, 10, 11, 12, 13';
     }
     if (chip && window.Profile) {
       if (profile.name || profile.xp > 0) {
@@ -286,7 +286,7 @@
         levelInfo: rewardMeta.levelInfo
       }).then(res => {
         if (res.status === 'sent') {
-          window.ExamUI.showToast('Đã gửi kết quả cho thầy/cô qua Telegram.');
+          window.ExamUI.showToast('Đã gửi kết quả lên bảng đua top 11A10!');
         } else if (res.status === 'queued') {
           window.ExamUI.showToast('Chưa gửi được báo cáo, sẽ tự gửi lại khi có mạng.');
         }
