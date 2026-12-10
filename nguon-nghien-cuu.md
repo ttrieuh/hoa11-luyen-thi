@@ -35,3 +35,10 @@ Vòng học nên bắt đầu bằng 12 phút: tự nói lại khái niệm trư
 Mở rộng ngân hàng chỉ tạo giá trị khi hệ thống giữ được ba khóa cùng lúc: **đúng phạm vi bài, cân bằng đề và nối lỗi với hành động học tiếp theo**. Phát hiện sắc kí cột trong Bài 11 cho thấy việc đối chiếu đề công khai không chỉ thêm số lượng câu mà còn sửa một khoảng trống nội dung có thể làm sai cả cây quyết định.
 
 Trang học nên vận hành như một vòng kín: chọn bài → làm đề cân bằng → xem lỗi theo dạng → tự truy hồi phương pháp → làm lại sau 1–3–7 ngày. Khi đó “mẹo” không còn là danh sách khẩu quyết; nó trở thành giao diện của một quy trình suy luận có thể kiểm tra và cải thiện.
+
+## Cập nhật mở rộng kho đề và vòng học v2
+
+- **Kho đề chuẩn mở rộng lên 6 đề (Mã 0001, 0225, 0312, 0418, 0524, 0630)**, mỗi đề giữ chặt cấu trúc 18 lựa chọn + 4 đúng–sai + 6 trả lời ngắn trong 50 phút; các đề mới (`exam3`–`exam6`) phân bố đều 3 câu lựa chọn và 1 câu ngắn cho mỗi bài trong 6 bài (7, 8, 10, 11, 12, 13).
+- **Ngân hàng câu hỏi theo bài (`data/bank-v2.js`)** bổ sung thêm 90 câu lựa chọn, 12 nhóm đúng–sai và 18 câu trả lời ngắn, nâng ngân hàng bài học lên 35 câu lựa chọn/bài (210 câu), 20 nhóm đúng–sai và 30 câu trả lời ngắn.
+- **Chống lặp và chống nhớ vẹt vị trí đáp án**: `js/state.js` khử trùng lặp theo nội dung, ưu tiên rút các câu chưa xuất hiện trong lịch sử gần đây (`hoa11-seen-v1`), đồng thời xáo thứ tự A/B/C/D (giữ nguyên các câu có phương án tham chiếu vị trí như “Cả A và B”) và xáo thứ tự ý a/b/c/d trong phần đúng–sai.
+- **Khép kín vòng sửa lỗi**: tự động lưu các câu sai vào Sổ lỗi (`hoa11-mistakes-v1`) và lịch sử lượt làm (`hoa11-history-v1`), cho phép luyện tập lại đúng các câu hay sai, đánh dấu câu phân vân khi thi, nhảy thẳng từ câu sai về đúng bài học trong Sổ tay và ôn nhanh bằng Flashcard truy hồi.

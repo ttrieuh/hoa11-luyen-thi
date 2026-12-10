@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trạm Hóa 11: luyện đề học kì I và tự chấm</title>
-  <meta name="description" content="Làm hai đề Hóa học 11 đúng cấu trúc, chấm điểm theo thang 10 và xem giải thích từng câu sai.">
+  <meta name="description" content="Làm 6 bộ đề Hóa học 11 Kết nối tri thức đúng cấu trúc 18–4–6, ngân hàng mở rộng chống lặp, sổ lỗi và sổ tay 6 bài trọng tâm.">
   <meta property="og:title" content="Trạm Hóa 11 — luyện đề học kì I">
-  <meta property="og:description" content="Làm đề, chấm điểm và ôn lại đúng phần kiến thức còn yếu.">
+  <meta property="og:description" content="6 đề chuẩn, ngân hàng hơn 300 câu chống lặp, xáo đáp án, sổ lỗi và ôn lại đúng phần kiến thức còn yếu.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://ttrieuh.github.io/hoa11-luyen-thi/share.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,6 +26,7 @@
       <button type="button" data-view="home" class="is-active">Luyện đề</button>
       <button type="button" data-view="knowledge">Tổng hợp kiến thức</button>
       <button type="button" data-view="study">Cách học</button>
+      <button type="button" data-view="history">Sổ lỗi &amp; Lịch sử</button>
     </nav>
     <div class="topbar__meta" aria-live="polite">
       <span id="active-exam-label">Sẵn sàng luyện đề</span>
@@ -36,9 +37,9 @@
   <main id="main-content" tabindex="-1">
     <section id="home-view" class="home-view" aria-labelledby="home-title">
       <div class="intro">
-        <p class="eyebrow">Ôn tập có đối chiếu</p>
+        <p class="eyebrow">Ôn tập có đối chiếu · Bài 7, 8, 10, 11, 12, 13</p>
         <h1 id="home-title">Làm một lượt. Biết chính xác mình hổng ở đâu.</h1>
-        <p>Hai đề giữ nguyên cấu trúc 50 phút và cách tính điểm. Sau khi nộp, từng câu sai được chỉ rõ đáp án, lời giải và chủ đề cần học lại.</p>
+        <p>Kho 6 đề chuẩn cấu trúc 18–4–6 cùng ngân hàng hơn 300 câu hỏi bám sát Kết nối tri thức. Hệ thống xáo đáp án, ưu tiên câu chưa gặp, tự lưu sổ lỗi và nối thẳng về đúng bài cần học lại.</p>
         <div class="score-map" aria-label="Cấu trúc điểm">
           <span><strong>4,5</strong> Chọn đáp án</span>
           <span><strong>4,0</strong> Đúng – sai</span>
@@ -48,12 +49,13 @@
       </div>
 
       <div id="resume-panel" class="resume-panel" hidden></div>
+      <div id="mistake-banner" class="mistake-banner" hidden></div>
 
       <section class="lesson-builder" aria-labelledby="lesson-builder-title">
         <div class="lesson-builder__intro">
           <p class="eyebrow">Kiểm tra theo phạm vi</p>
           <h2 id="lesson-builder-title">Chọn đúng bài cần ôn</h2>
-          <p>Đánh dấu một hoặc nhiều bài. Hệ thống tạo đề 12 câu và chỉ lấy kiến thức thuộc các bài đã chọn.</p>
+          <p>Đánh dấu một hoặc nhiều bài, chọn số lượng và dạng câu hỏi. Hệ thống ưu tiên rút câu bạn chưa làm gần đây.</p>
         </div>
         <form id="lesson-test-form" class="lesson-test-form">
           <div class="lesson-choices" aria-label="Chọn bài học">
@@ -64,13 +66,36 @@
             <label><input type="checkbox" name="lesson" value="12"><span><strong>Bài 12</strong> Công thức phân tử hợp chất hữu cơ</span></label>
             <label><input type="checkbox" name="lesson" value="13"><span><strong>Bài 13</strong> Cấu tạo hóa học hợp chất hữu cơ</span></label>
           </div>
+          <div class="lesson-options">
+            <div class="lesson-option-group" role="group" aria-label="Số câu kiểm tra">
+              <span class="lesson-option-group__label">Số câu</span>
+              <label><input type="radio" name="lessonCount" value="12" checked><span>12 câu (15–20′)</span></label>
+              <label><input type="radio" name="lessonCount" value="20"><span>20 câu (25–30′)</span></label>
+            </div>
+            <div class="lesson-option-group" role="group" aria-label="Dạng câu hỏi">
+              <span class="lesson-option-group__label">Dạng bài</span>
+              <label><input type="radio" name="lessonMode" value="mcq" checked><span>Chỉ trắc nghiệm</span></label>
+              <label><input type="radio" name="lessonMode" value="mixed"><span>Hỗn hợp 3 phần</span></label>
+            </div>
+          </div>
           <div class="lesson-test-form__actions">
             <button class="button button--quiet" type="button" data-select-all-lessons>Chọn cả 6 bài</button>
-            <button class="button button--primary" type="submit">Tạo bài kiểm tra 12 câu</button>
+            <button class="button button--primary" type="submit">Tạo bài kiểm tra</button>
           </div>
           <p id="lesson-form-error" class="form-error" role="alert" hidden>Hãy chọn ít nhất một bài trước khi tạo đề.</p>
         </form>
       </section>
+
+      <div class="exam-picker-header">
+        <div>
+          <p class="eyebrow">Bộ đề chuẩn &amp; Đề trộn thông minh</p>
+          <h2>Chọn đề thi 50 phút</h2>
+        </div>
+        <label class="shuffle-toggle">
+          <input type="checkbox" id="shuffle-fixed-choices" checked>
+          <span>Xáo thứ tự đáp án A/B/C/D &amp; ý đúng–sai khi làm đề chuẩn</span>
+        </label>
+      </div>
 
       <div class="exam-picker" aria-label="Chọn đề thi">
         <article class="exam-row">
@@ -81,26 +106,42 @@
           <div><span class="exam-row__code">Mã 0225</span><h2>Đề mẫu số 02</h2><p>28 câu · 50 phút · Đúng cấu trúc và thang điểm gốc</p></div>
           <button class="button button--primary" type="button" data-start="exam2">Bắt đầu đề 02</button>
         </article>
+        <article class="exam-row">
+          <div><span class="exam-row__code">Mã 0312</span><h2>Đề chuẩn số 03</h2><p>28 câu · 50 phút · Trọng tâm cốt lõi SGK, cân bằng 6 bài</p></div>
+          <button class="button button--primary" type="button" data-start="exam3">Bắt đầu đề 03</button>
+        </article>
+        <article class="exam-row">
+          <div><span class="exam-row__code">Mã 0418</span><h2>Đề chuẩn số 04</h2><p>28 câu · 50 phút · Thực nghiệm, nhận biết ion, phổ IR/MS &amp; tách chiết</p></div>
+          <button class="button button--primary" type="button" data-start="exam4">Bắt đầu đề 04</button>
+        </article>
+        <article class="exam-row">
+          <div><span class="exam-row__code">Mã 0524</span><h2>Đề chuẩn số 05</h2><p>28 câu · 50 phút · Bẫy lý thuyết &amp; bài toán hiệu suất, lập CTPT</p></div>
+          <button class="button button--primary" type="button" data-start="exam5">Bắt đầu đề 05</button>
+        </article>
+        <article class="exam-row">
+          <div><span class="exam-row__code">Mã 0630</span><h2>Đề chuẩn số 06</h2><p>28 câu · 50 phút · Vận dụng thực tiễn &amp; tổng ôn học kì I</p></div>
+          <button class="button button--primary" type="button" data-start="exam6">Bắt đầu đề 06</button>
+        </article>
         <article class="exam-row exam-row--practice">
-          <div><span class="exam-row__code">Tạo theo lượt</span><h2>Đề luyện mới</h2><p>Rút ngẫu nhiên 18 + 4 + 6 câu từ ngân hàng hai đề</p></div>
+          <div><span class="exam-row__code">Chống lặp thông minh</span><h2>Đề luyện mới</h2><p>Rút ngẫu nhiên 18 + 4 + 6 câu từ toàn kho 6 đề &amp; ngân hàng mở rộng, ưu tiên câu chưa gặp</p></div>
           <button class="button button--dark" type="button" data-start="practice">Tạo đề mới</button>
         </article>
         <article class="exam-row exam-row--semester">
-          <div><span class="exam-row__code">Ngân hàng mở rộng</span><h2>Đề cuối kì I tổng hợp</h2><p>28 câu · 50 phút · Phân bố đều Bài 7, 8, 10, 11, 12, 13</p></div>
+          <div><span class="exam-row__code">Ngân hàng mở rộng</span><h2>Đề cuối kì I tổng hợp</h2><p>28 câu · 50 phút · Phân bố đều đúng 3 câu trắc nghiệm + 1 câu ngắn mỗi bài</p></div>
           <button class="button button--primary" type="button" data-start="semester">Tạo đề cuối kì</button>
         </article>
       </div>
 
       <aside class="how-score" aria-labelledby="score-title">
         <h2 id="score-title">Cách tính điểm được giữ nguyên</h2>
-        <p>Phần I và III: mỗi câu đúng được 0,25 điểm. Phần II: trong một câu đúng–sai, đúng 1 ý được 0,1; đúng 2 ý được 0,25; đúng 3 ý được 0,5; đúng cả 4 ý được 1,0 điểm.</p>
+        <p>Phần I và III: mỗi câu đúng được 0,25 điểm. Phần II: trong một câu đúng–sai, đúng 1 ý được 0,1; đúng 2 ý được 0,25; đúng 3 ý được 0,5; đúng cả 4 ý được 1,0 điểm. Với đề kiểm tra hỗn hợp theo bài hoặc ôn sổ lỗi, điểm được quy đổi giữ nguyên tỉ lệ về thang 10.</p>
       </aside>
     </section>
 
     <section id="knowledge-view" class="knowledge-view" hidden aria-labelledby="knowledge-title">
       <header class="knowledge-hero">
         <div><p class="eyebrow">Sổ tay Hóa 11 · Kết nối tri thức</p><h1 id="knowledge-title">Sáu bài, một mạch kiến thức.</h1></div>
-        <p>Lý thuyết cốt lõi, khái niệm, phương trình, mẹo nhớ và lỗi thường gặp cho các bài 7, 8, 10, 11, 12, 13.</p>
+        <p>Lý thuyết cốt lõi, khái niệm, dạng bài, phương trình, thẻ truy hồi nhanh (flashcard) và lỗi thường gặp cho các bài 7, 8, 10, 11, 12, 13.</p>
       </header>
       <div class="knowledge-layout">
         <nav id="knowledge-list" class="knowledge-list" aria-label="Danh sách bài học"></nav>
@@ -116,14 +157,25 @@
       <div id="study-content"></div>
     </section>
 
+    <section id="history-view" class="history-view" hidden aria-labelledby="history-title">
+      <div id="history-content"></div>
+    </section>
+
     <section id="exam-view" class="exam-view" hidden aria-label="Bài làm">
       <aside class="exam-sidebar">
         <div class="progress-block">
           <p class="eyebrow">Tiến độ</p>
           <p><strong id="progress-count">0/28</strong> câu đã hoàn tất</p>
+          <p class="flagged-summary"><span id="flagged-count">0</span> câu đang đánh dấu</p>
           <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
         </div>
+        <div class="nav-filters" role="group" aria-label="Lọc danh sách câu hỏi">
+          <button type="button" data-nav-filter="all" class="is-active">Tất cả</button>
+          <button type="button" data-nav-filter="unanswered">Chưa làm</button>
+          <button type="button" data-nav-filter="flagged">Đánh dấu</button>
+        </div>
         <nav id="question-nav" class="question-nav" aria-label="Đi tới câu hỏi"></nav>
+        <p id="nav-empty-note" class="nav-empty-note" hidden>Không có câu nào khớp bộ lọc.</p>
         <button class="button button--quiet" type="button" data-action="home">Lưu và thoát</button>
       </aside>
 
@@ -158,8 +210,10 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script defer src="data/exams.js"></script>
+  <script defer src="data/more-exams.js"></script>
   <script defer src="data/lessons.js"></script>
   <script defer src="data/extra-bank.js"></script>
+  <script defer src="data/bank-v2.js"></script>
   <script defer src="js/state.js"></script>
   <script defer src="js/grading.js"></script>
   <script defer src="js/ui.js"></script>
